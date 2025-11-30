@@ -1,0 +1,1865 @@
+{
+	"info": {
+		"_postman_id": "bfe5aba1-827e-4006-8ebe-dd82cb62fc9d",
+		"name": "Quentin_Django",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45950985",
+		"_collection_link": "https://cloudy-escape-316191.postman.co/workspace/Balify~e7512beb-8607-42ae-9c52-994361cd5897/collection/40748242-bfe5aba1-827e-4006-8ebe-dd82cb62fc9d?action=share&source=collection_link&creator=45950985"
+	},
+	"item": [
+		{
+			"name": "API v1",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Signup",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"buyer@example.com\",\r\n    \"role\": \"buyer\",\r\n    \"password\": \"john.doe@example.com\",\r\n    \"confirm_password\": \"john.doe@example.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/signup/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"signup",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Signin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const token = pm.response.json()\r",
+											"pm.collectionVariables.set(\"token\", token.data.access_token)\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    //\"email\": \"broker11@example.com\",\r\n    \"email\": \"buyer@example.com\",\r\n    \"password\": \"john.doe@example\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/signin/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"signin",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Sign out",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"refresh_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc1MTEwMTU3NiwiaWF0IjoxNzUxMDE1MTc2LCJqdGkiOiJkNjBlNzAwNDRlOWI0YzNjODNlYjA3MmFjNDBhNzc5ZSIsInVzZXJfaWQiOjl9.mFriwTQGBfNd7ohL9E0WCGU0bjPGYelcwBYZI-fgbmk\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/signout/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"signout",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"buyer@example.com\",\r\n    \"old_password\": \"john.doe@example\",\r\n    \"new_password\": \"john.doe@example.com\",\r\n    \"confirm_password\": \"john.doe@example.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/change-password/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"change-password",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Send OTP for reset password",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"buyer@example.com\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/send-otp/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"send-otp",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify OTP for reset password",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"buyer@example.com\",\r\n    \"otp\": \"567742\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/verify-otp/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"verify-otp",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reset Password",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"buyer@example.com\",\r\n    \"otp\": \"567742\",\r\n    \"new_password\": \"john.doe@example\",\r\n    \"confirm_password\": \"john.doe@example\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/reset-password/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"reset-password",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Profile",
+					"item": [
+						{
+							"name": "Broker Profile Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "full_name",
+											"value": "Hi brokerrrrrrrrrrrrrrrrrrrrrrrrrrr",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/choyo/Downloads/slide-1.jpg"
+										},
+										{
+											"key": "bio",
+											"value": "this is broker",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "x",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "facebook",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "linkedin",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "instagram",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "twitter",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "youtube",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "tiktok",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "pinterest",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "vimeo",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "whatsapp",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "teams",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "realtor",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "legal_documents",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{quentin}}/broker-profile-update/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"broker-profile-update",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Broker Profile Get",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyODg0MzA2LCJpYXQiOjE3NDI4ODI1MDYsImp0aSI6IjgxMDVhNmJiOTkxZDRmYjM4ODQ3MWVlMDFjNzM4NzE1IiwidXNlcl9pZCI6NX0.3EhLZlphDIABOphKwmdDtA70Rjd9wNZsEs3xkQv5gig",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/broker-profile/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"broker-profile",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Buyer Profile Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "full_name",
+											"value": "buyer",
+											"type": "text"
+										},
+										{
+											"key": "bio",
+											"value": "i am rich",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/choyo/Downloads/images (1).jpg"
+										},
+										{
+											"key": "x",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "facebook",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "linkedin",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "instagram",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "twitter",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "youtube",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "tiktok",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "pinterest",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "vimeo",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "whatsapp",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "teams",
+											"value": "",
+											"type": "text"
+										},
+										{
+											"key": "realtor",
+											"value": "",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{quentin}}/buyer-profile-update/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"buyer-profile-update",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Buyer Profile Get",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyODg0MzA2LCJpYXQiOjE3NDI4ODI1MDYsImp0aSI6IjgxMDVhNmJiOTkxZDRmYjM4ODQ3MWVlMDFjNzM4NzE1IiwidXNlcl9pZCI6NX0.3EhLZlphDIABOphKwmdDtA70Rjd9wNZsEs3xkQv5gig",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/buyer-profile/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"buyer-profile",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "favorite toggle",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyOTgwNDU5LCJpYXQiOjE3NDI5Nzg2NTksImp0aSI6ImVhMDI2MjMwY2I4MDRjMjA4Mzc0NTUwOTBmNDEwM2E2IiwidXNlcl9pZCI6N30.v7Z4MYF1PoUzcYt9JlIH8xHnrMPrOL2Rby_m7gQx2oI",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"profile_id\": 2  // ID of the profile to favorite\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://127.0.0.1:8000/api/favorites/toggle/",
+									"protocol": "http",
+									"host": [
+										"127",
+										"0",
+										"0",
+										"1"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"favorites",
+										"toggle",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Favorite List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyOTgwNDU5LCJpYXQiOjE3NDI5Nzg2NTksImp0aSI6ImVhMDI2MjMwY2I4MDRjMjA4Mzc0NTUwOTBmNDEwM2E2IiwidXNlcl9pZCI6N30.v7Z4MYF1PoUzcYt9JlIH8xHnrMPrOL2Rby_m7gQx2oI",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://127.0.0.1:8000/api/favorites/list/",
+									"protocol": "http",
+									"host": [
+										"127",
+										"0",
+										"0",
+										"1"
+									],
+									"port": "8000",
+									"path": [
+										"api",
+										"favorites",
+										"list",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Advance search Map",
+					"item": [
+						{
+							"name": "rectangle",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"action\": \"rectangle\",\r\n    \"south\": 41.23375133567991,\r\n    \"west\": -74.77541902115631,\r\n    \"north\": 41.50582895002151,\r\n    \"east\": -74.26455476334381\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/properties/shape/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"shape",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "circle",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"action\": \"circle\",\r\n    \"center_lat\": 40.73547528669286,\r\n    \"center_lng\": -73.99002071786221,\r\n    \"radius\": 76.9607798799878\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/properties/shape/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"shape",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Polygon",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"action\": \"polygon\",\r\n    \"vertices\": [\r\n        [40.74516440884679, -74.00649976929712],\r\n        [40.75127667087378, -73.99139356812525],\r\n        [40.74633488549059, 40.74633488549059],\r\n        [ 40.734108891209765, -73.97491407593775],\r\n        [40.720319436045905, -73.9864153881936],\r\n        [40.72747469868117, -74.01113462647486]\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{quentin}}/properties/shape/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"shape",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "CMS",
+					"item": [
+						{
+							"name": "Home Page",
+							"item": [
+								{
+									"name": "Home Page Hero section",
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/landing-page/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"landing-page",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Home page Buy Home",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/card/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"card",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Home page Testimonial",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/testimonial/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"testimonial",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Home page Footer",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/footer/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"footer",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Contact Us",
+							"item": [
+								{
+									"name": "Contact Hero section",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/contact-us/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"contact-us",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Contact Us - List",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/contact/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"contact",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Contact Form",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\":\"Choyon\",\r\n    \"last_name\": \"Bro\",\r\n    \"email\": \"choyon.bro@gmail.com\",\r\n    \"message\": \"Pro Gamer\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{quentin}}/custom-contact/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"custom-contact",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Sale Home",
+							"item": [
+								{
+									"name": "Sale Home - Hero Section",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/sale-home/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"sale-home",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Sale Home - Partner Agent",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/partner-agent/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"partner-agent",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Sale Home - Sale yourself",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/sale-home-yourself/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"sale-home-yourself",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Sale Home - Last Section",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/last-section/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"last-section",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Terms and Condition",
+							"item": [
+								{
+									"name": "Terms and condition",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{quentin}}/terms-and-conditions/",
+											"host": [
+												"{{quentin}}"
+											],
+											"path": [
+												"terms-and-conditions",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Home Page (search/filtering)",
+					"item": [
+						{
+							"name": "Property Search",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/properties/search/?area=Bandung&ordering=date_new",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"search",
+										""
+									],
+									"query": [
+										{
+											"key": "area",
+											"value": "Bandung",
+											"description": "Medan, Bali, Bandung, Surabaya, Jakarta"
+										},
+										{
+											"key": "types",
+											"value": "multiple_unit",
+											"description": "single_unit, multiple_unit, hotel, raw_land",
+											"disabled": true
+										},
+										{
+											"key": "currency",
+											"value": "USD",
+											"disabled": true
+										},
+										{
+											"key": "min_price",
+											"value": "10000",
+											"disabled": true
+										},
+										{
+											"key": "max_price",
+											"value": "350000",
+											"disabled": true
+										},
+										{
+											"key": "bathrooms",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "bedrooms",
+											"value": "5",
+											"disabled": true
+										},
+										{
+											"key": "listing_price",
+											"value": "1050000",
+											"disabled": true
+										},
+										{
+											"key": "status",
+											"value": "For Sale",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "price_desc",
+											"description": "Price High → Low",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "price_asc",
+											"description": "Price Low → High",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "date_new",
+											"description": "Date Newest First"
+										},
+										{
+											"key": "ordering",
+											"value": "date_old",
+											"description": "Date Oldest First",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "title_asc",
+											"description": "Title A → Z",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "title_desc",
+											"description": "Title Z → A",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "property sort by time/day",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/property-history/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"property-history",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Finest Property",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/finest-properties/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"finest-properties",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Todays/Recent Post Detail page",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/properties/today/Bandung/?ordering=date_old",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"today",
+										"Bandung",
+										""
+									],
+									"query": [
+										{
+											"key": "ordering",
+											"value": "price_desc",
+											"description": "Price High → Low",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "price_asc",
+											"description": "Price Low → High",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "date_new",
+											"description": "Date Newest First",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "date_old",
+											"description": "Date Oldest First"
+										},
+										{
+											"key": "ordering",
+											"value": "title_asc",
+											"description": "Title A → Z",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "title_desc",
+											"description": "Title Z → A",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Previous Post Detail page",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/properties/yesterday/barishal/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"properties",
+										"yesterday",
+										"barishal",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Property Full Description",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{quentin}}/property/144/details/",
+									"host": [
+										"{{quentin}}"
+									],
+									"path": [
+										"property",
+										"144",
+										"details",
+										""
+									],
+									"query": [
+										{
+											"key": "ordering",
+											"value": "price_desc",
+											"description": "Price High → Low",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "price_asc",
+											"description": "Price Low → High",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "date_new",
+											"description": "Date Newest First",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "title_asc",
+											"description": "Title A → Z",
+											"disabled": true
+										},
+										{
+											"key": "ordering",
+											"value": "title_desc",
+											"description": "Title Z → A",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Property",
+			"item": [
+				{
+					"name": "SingleUnit_POST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property\": {\r\n    \"listing_type\": \"single_unit\",\r\n    \"title\": \"Modern Family Home\",\r\n    \"description\": \"A beautiful 3-bedroom house with modern amenities.\",\r\n    \"currency\": \"1.00\",\r\n    \"status\": [],\r\n    \"listing_price\": \"950000.00\",\r\n    \"listing_date\": \"2025-06-28\",\r\n    \"expiration_date\": \"2025-09-28\",\r\n    \"offer\": [],\r\n    \"offer_review_date\": \"2025-07-01\",\r\n    \r\n    \"area\": \"Downtown\",\r\n    \"city\": \"Seattle\",\r\n    \"street_name\": \"Pine Street\",\r\n    \"state\": \"WA\",\r\n    \"country\": \"USA\",\r\n    \"zip_code\": \"98101\",\r\n    \"unit\": \"12A\",\r\n    \"suffix\": \"NE\",\r\n    \"post_direction\": \"N\",\r\n    \"latitude\": 47.6097,\r\n    \"longitude\": -122.3331,\r\n\r\n    \"prohibit_blogging\": false,\r\n    \"show_map_link\": true,\r\n    \"internet_advertising\": true,\r\n    \"show_address_to_public\": true,\r\n    \"year_built\": 2010,\r\n    \"effective_year_built\": 2012,\r\n    \"effective_year_built_source\": \"Public Records\",\r\n    \"asf_total\": \"120.50\",\r\n    \"lot_size\": \"500.00\",\r\n    \"buyer_brkg_commission\": \"3%\",\r\n    \"buyer_brkg_commission_comments\": \"Standard split\",\r\n    \"seller_commission\": \"2.5%\",\r\n    \"allow_automated_valuation\": true,\r\n    \"lot_size_source\": \"Survey\",\r\n    \"owners_name\": \"Alice Smith\",\r\n    \"owners_name_2\": \"Bob Smith\",\r\n    \"owners_phone\": \"1234567890\",\r\n    \"owners_phone_2\": \"0987654321\",\r\n\r\n    \"virtual_tour_1_url\": \"https://example.com/tour1\",\r\n    \"virtual_tour_1_description\": \"Main Tour\",\r\n    \"virtual_tour_2_url\": \"https://example.com/tour2\",\r\n    \"virtual_tour_2_description\": \"Basement Tour\",\r\n\r\n    \"broker_name\": \"John Doe\",\r\n    \"broker_phone\": \"1234567890\",\r\n    \"broker_firm_name\": \"City Realty\",\r\n    \"broker_firm_phone\": \"1234567891\",\r\n    \"brokerage_firm_name\": \"Metro Brokers\",\r\n    \"brokerage_firm_phone\": \"1234567892\",\r\n    \"co_office_id\": \"CO123\",\r\n    \"co_broker_id\": \"CB456\",\r\n    \"co_broker_name\": \"Jane Smith\",\r\n    \"co_broker_phone\": \"0987654321\",\r\n    \"co_broker_firm_name\": \"Skyline Realty\",\r\n    \"co_broker_firm_phone\": \"0987654320\",\r\n    \"co_brokerage_firm_name\": \"Skyline Group\",\r\n    \"co_brokerage_firm_phone\": \"0987654319\",\r\n    \"lag\": \"Active\",\r\n    \"listing_office_id\": \"LO789\",\r\n    \"possession\": [\"Upon closing\"],\r\n\r\n    \"showing_information\": [],\r\n    \"total_no_of_units\": 1,\r\n    \"no_stories_in_bldg\": 2,\r\n\r\n    \"homeowners_association\": \"Green HOA\",\r\n    \"hoa_dues\": \"250.00\",\r\n    \"hoa_due_freq\": \"Monthly\",\r\n\r\n    \"view\": [\"City\"],\r\n    \"waterfront\": [],\r\n    \"lot_details\": [\"Corner lot\"],\r\n    \"site_features\": [\"Fenced Yard\", \"Sprinkler System\"],\r\n    \"lot_dimensions\": \"500.00\",\r\n    \"pool\": false,\r\n    \"no_of_garage_spaces\": 2,\r\n    \"no_of_uncovered_spaces\": 1,\r\n    \"total_number_of_parking_spaces\": 3,\r\n    \"zoning_code\": \"R1\",\r\n    \"sewer\": [\"Public\"],\r\n\r\n    \"new_construction\": false,\r\n    \"new_construction_state\": \"\",\r\n    \"estimated_completion_date\": null,\r\n    \"roof\": [\"Composition\"],\r\n    \"exterior\": [\"Brick\"],\r\n    \"interior_features\": [\"Hardwood Floors\"],\r\n    \"floor_covering\": [\"Hardwood\", \"Tile\"],\r\n    \r\n    \"add_tax_id\": \"TAX123\",\r\n    \"school_district\": \"Seattle School District\",\r\n    \"elementary_school\": \"Greenwood Elementary\",\r\n    \"junior_high_middle_school\": \"Greenwood Middle\",\r\n    \"senior_high_school\": \"Greenwood High\",\r\n    \"water_company\": \"Seattle Water\",\r\n    \"power_company\": \"Seattle Power\",\r\n    \"cable_tv_provider\": \"Comcast\",\r\n    \"owners_city_and_state\": \"Seattle, WA\",\r\n    \"occupants_name\": \"Tenant A\",\r\n    \"occupant_type\": \"Renter\",\r\n    \"phone_to_show\": \"1112223333\",\r\n\r\n    \"energy_source\": [\"Electric\", \"Gas\"],\r\n    \"heating_cooling\": [\"Forced Air\", \"Central AC\"],\r\n    \"leased_items\": \"Solar Panels\",\r\n    \"amenities\": [\"Clubhouse\", \"Pool\"],\r\n    \"waterfront_footage\": \"None\",\r\n\r\n    \"tax_expenses\": \"5000.00\",\r\n    \"insurance_expenses\": \"1200.00\",\r\n    \"water_sewage_garbage\": \"900.00\",\r\n    \"electrical_expenses\": \"800.00\",\r\n    \"heating_expenses\": \"700.00\",\r\n    \"other_expenses\": \"300.00\",\r\n    \"total_expenses\": \"8900.00\",\r\n    \"gross_scheduled_income\": \"12000.00\",\r\n    \"vacancy_rate\": \"5.00\",\r\n    \"gross_adjusted_income\": \"11400.00\",\r\n    \"net_operating_income\": \"2500.00\",\r\n    \"cap_rate\": \"2.63\",\r\n    \"gross_rent_multiple\": \"7.91\",\r\n    \"tax_year\": 2024,\r\n\r\n    \"unit_no\": \"12A\",\r\n    \"beds\": 3,\r\n    \"bathrooms\": 2,\r\n    \"range_oven\": true,\r\n    \"refrigerator\": true,\r\n    \"dishwasher\": true,\r\n    \"washer_dryer\": true,\r\n    \"fireplaces\": 1,\r\n    \"approx_sq_ft\": 1292,\r\n    \"monthly_rent\": \"3500.00\",\r\n\r\n    \"community_features\": [\"Park\", \"Sidewalks\"],\r\n    \"water_source\": [\"Public\"],\r\n    \"internet_service_provider\": \"Xfinity\",\r\n    \"public_transit_nearby\": \"Bus Stop within 2 blocks\",\r\n    \"irrigation_comments\": \"Front yard only\",\r\n    \"potential_terms\": [\"Cash\", \"Conventional\"],\r\n    \"common_interest_cmty\": \"Greenfield Estates\"\r\n  },\r\n  \"finished_sq_m\": \"120.5\",\r\n  \"unfinished_sq_m\": \"0.0\",\r\n  \"square_meter_source\": \"Blueprint\",\r\n  \"land_size_sq_m\": 500.0,\r\n\r\n  \"association_contact_name\": \"Alice Johnson\",\r\n  \"association_phone_no\": \"2223334444\",\r\n  \"additional_field\": \"Pet-friendly\",\r\n  \"association_benefits\": \"Gym, Pool, 24/7 Security\",\r\n\r\n  \"lot_topog\": [\"Level\"],\r\n\r\n  \"aprvd_of_bedrooms\": 3,\r\n  \"total_covered_parking\": \"2.0\",\r\n  \"additional_dwelling_unit\": \"Yes\",\r\n  \"adu_finished_square_meter\": \"40.0\",\r\n  \"adu_bedrooms\": 1,\r\n  \"additional_dwelling_unit_size\": \"40.0\",\r\n  \"additional_dwelling_units\": 1,\r\n  \"septic_system\": \"Public\",\r\n  \"home_faces\": \"North\",\r\n  \"handicap_accessibility\": [\"Ramp\"],\r\n  \"stays_with_the_house\": [\"Refrigerator\", \"Dishwasher\"],\r\n  \"fireplaces\": 1,\r\n  \"water_heater_type\": \"Tankless\",\r\n  \"water_heater_location\": \"Garage\",\r\n  \"water_heater_size_in_liters\": \"150.0\",\r\n\r\n  \"approved_accessory\": \"Storage shed\",\r\n  \"entry\": \"Main level\",\r\n  \"great_room\": \"Yes\",\r\n  \"bonus_room\": \"Yes\",\r\n  \"extra_fin_room\": \"No\",\r\n  \"primary_bedroom\": \"Yes\",\r\n  \"dev_office\": \"Yes\",\r\n  \"family_room\": \"Yes\",\r\n  \"rec_room\": \"No\",\r\n  \"studio\": \"No\",\r\n  \"utility_room\": \"Yes\",\r\n  \"no_of_bedrooms\": \"3\",\r\n  \"no_of_full_baths\": \"2\",\r\n  \"no_of_half_baths\": \"1\",\r\n  \"no_of_quarter_baths\": \"0\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/singleunit/post/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"singleunit",
+								"post",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SingleUnit_GET",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/singleunit/get/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"singleunit",
+								"get",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SingleUnit_Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 12,\r\n  \"finished_sq_m\": \"650.00\",\r\n  \"property\": {\r\n    \"city\": \"Cox's Bazar\",\r\n    \"street_name\": \"Marine Drive\"\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/singleunit/update/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"singleunit",
+								"update",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SingleUnit_Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 12\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/singleunit/delete/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"singleunit",
+								"delete",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MultipleUnit_GET",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/multipleunit/get/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"multipleunit",
+								"get",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MultipleUnit_POST",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property\": {\r\n    \"state\": \"WA\",\r\n    \"country\": \"USA\",\r\n    \"city\": \"Seattle\",\r\n    \"street_name\": \"Pine Street\",\r\n    \"latitude\": 47.6062,\r\n    \"longitude\": -122.3321,\r\n\r\n    \"offer\": \"Cash\",\r\n    \"listing_price\": 1250000.00,\r\n    \"listing_date\": \"2025-06-01\",\r\n    \"expiration_date\": \"2025-09-01\",\r\n    \"offer_review_date\": \"2025-06-10\",\r\n\r\n    \"prohibit_blogging\": true,\r\n    \"allow_automated_valuation\": true,\r\n    \"show_map_link\": true,\r\n    \"internet_advertising\": false,\r\n    \"show_address_to_public\": true,\r\n    \"buyer_brkg_commission\": 2.5,\r\n    \"buyer_brkg_commission_comments\": \"Standard rate\",\r\n    \"seller_commission\": 2.5,\r\n    \"year_built\": 2000,\r\n    \"effective_year_built\": 2005,\r\n    \"effective_year_built_source\": \"County Records\",\r\n    \"asf_total\": 5000.00,\r\n    \"lot_size\": 8000.00,\r\n    \"lot_size_source\": \"Surveyor\",\r\n\r\n    \"virtual_tour_1_url\": \"https://example.com/tour1\",\r\n    \"virtual_tour_2_url\": \"https://example.com/tour2\",\r\n    \"virtual_tour_1_description\": \"Main level\",\r\n    \"virtual_tour_2_description\": \"Upper level\",\r\n\r\n    \"add_tax_id_1\": \"TX123456\",\r\n    \"add_tax_id_2\": \"TX654321\",\r\n    \"add_tax_id_3\": \"\",\r\n\r\n    \"lag\": \"XYZ\",\r\n    \"broker_name\": \"John Doe\",\r\n    \"broker_phone\": \"1234567890\",\r\n    \"broker_firm_name\": \"Dream Realty\",\r\n    \"broker_firm_phone\": \"1234567899\",\r\n    \"brokerage_firm_name\": \"Dream Realty Group\",\r\n    \"brokerage_firm_phone\": \"1234567898\",\r\n    \"co_broker_id\": \"CB123\",\r\n    \"co_office_id\": \"OF456\",\r\n    \"co_broker_name\": \"Jane Smith\",\r\n    \"co_broker_phone\": \"0987654321\",\r\n    \"co_broker_firm_name\": \"West Coast Brokers\",\r\n    \"co_broker_firm_phone\": \"0987654320\",\r\n    \"co_brokerage_firm_name\": \"WCB Group\",\r\n    \"co_brokerage_firm_phone\": \"0987654319\",\r\n\r\n    \"possession\": \"Negotiable\",\r\n    \"showing_information\": \"Call agent\",\r\n    \"potential_terms\": \"Cash, Conventional\",\r\n    \"common_interest_cmty\": \"HOA\",\r\n    \"total_number_of_units\": 5,\r\n    \"no_stories_in_bldg\": 2,\r\n\r\n    \"homeowners_association\": \"jaga\",\r\n    \"hoa_dues\": 300.00,\r\n    \"hoa_due_freq\": \"Monthly\",\r\n\r\n    \"school_district\": \"Seattle SD\",\r\n    \"elementary_school\": \"Pine Elementary\",\r\n    \"junior_high_middle_school\": \"Maple Middle\",\r\n    \"senior_high_school\": \"Cedar High\",\r\n    \"water_company\": \"Seattle Water\",\r\n    \"power_company\": \"Seattle Power\",\r\n    \"cabel_tv_provider\": \"Comcast\",\r\n    \"internet_service_provider\": \"Xfinity\",\r\n    \"owners_city_and_state\": \"Seattle, WA\",\r\n    \"occupants_name\": \"N/A\",\r\n    \"occupants_type\": \"Tenant\",\r\n    \"phone_to_show\": \"1234567890\",\r\n\r\n    \"lot_details\": \"120.25\",\r\n    \"waterfront\": false,\r\n    \"site_features\": \"Garden, Fenced Yard\",\r\n    \"lot_dimensions\": \"80\",\r\n    \"pool\": false,\r\n    \"no_of_garage_spaces\": 2,\r\n    \"no_of_uncovered_spaces\": 1,\r\n    \"total_number_of_parking_spaces\": 3,\r\n    \"sewer\": \"Public\",\r\n    \"view\": \"City\",\r\n\r\n    \"exterior\": \"Brick\",\r\n    \"roof\": \"Composite\",\r\n    \"new_construction\": false,\r\n    \"new_construction_state\": \"\",\r\n    \"estimated_completion_date\": null,\r\n    \"floor_covering\": \"Hardwood\",\r\n\r\n    \"energy_source\": \"Electric\",\r\n    \"heating_cooling\": \"Central Air\",\r\n    \"leased_items\": \"Water heater\",\r\n    \"amenities\": \"Gym, Laundry\",\r\n    \"zoning_code\": \"R5\",\r\n\r\n    \"tax_expenses\": 3000.00,\r\n    \"insurance_expenses\": 1200.00,\r\n    \"water_sewage_garbage\": 600.00,\r\n    \"electrical_expenses\": 500.00,\r\n    \"heating_expenses\": 400.00,\r\n    \"other_expenses\": 200.00,\r\n    \"total_expenses\": 5900.00,\r\n    \"gross_scheduled_income\": 12000.00,\r\n    \"vacancy_rate\": 0.05,\r\n    \"gross_adjusted_income\": 11400.00,\r\n    \"net_operating_income\": 5500.00,\r\n    \"cap_rate\": 0.04,\r\n    \"gross_rent_multiple\": 18.18,\r\n    \"tax_year\": 2024,\r\n\r\n    \"unit_no\": \"A1\",\r\n    \"beds\": 2,\r\n    \"bathrooms\": 1,\r\n    \"range_oven\": true,\r\n    \"refrigerator\": true,\r\n    \"dishwasher\": true,\r\n    \"washer_dryer\": true,\r\n    \"fireplaces\": 1,\r\n    \"approx_sq_ft\": 900,\r\n    \"monthly_rent\": 1800.00\r\n  },\r\n\r\n  \"zoning_jurisdiction\": \"City of Seattle\",\r\n  \"form_17\": \"Yes\",\r\n  \"right_of_first_refusal\": false,\r\n  \"general_zoning_class\": \"Residential\",\r\n\r\n  \"style_code\": \"RM\",\r\n  \"building_condition\": \"Good\",\r\n  \"construction_methods\": \"Wood frame\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/multipleunit/post/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"multipleunit",
+								"post",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MultipleUnit_Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": 3,\r\n  \"property\": {\r\n    \"city\": \"Riyadh\"\r\n  }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/multipleunit/update/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"multipleunit",
+								"update",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MultipleUnit_Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 4\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/multipleunit/delete/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"multipleunit",
+								"delete",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hotel_POST",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUxMDcxMDc0LCJpYXQiOjE3NTEwNjkyNzQsImp0aSI6IjkxNGU2ZjgwMWFjNTRjYmY5ZWQyMzA5NDA2NTFhZmI3IiwidXNlcl9pZCI6MTN9.pNAt-bDpzBQn_jKHjdH3sFllMx3sOIlgYhjuCHFIb_8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"property\": {\r\n    \"state\": \"CA\",\r\n    \"country\": \"USA\",\r\n    \"city\": \"Los Angeles\",\r\n    \"zip_code\": \"90001\",\r\n    \"area\": \"Downtown\",\r\n    \"street_name\": \"Main\",\r\n    \"suffix\": \"St\",\r\n    \"post_direction\": \"E\",\r\n    \"unit\": \"A2\",\r\n    \"latitude\": 34.0522,\r\n    \"longitude\": -118.2437,\r\n\r\n    \"listing_price\": \"850000\",\r\n    \"listing_date\": \"2025-06-27\",\r\n    \"expiration_date\": \"2025-12-31\",\r\n    \"offer\": \"Cash\",\r\n    \"offer_review_date\": \"2025-07-01\",\r\n\r\n    \"prohibit_blogging\": false,\r\n    \"allow_automated_valuation\": true,\r\n    \"show_map_link\": true,\r\n    \"internet_advertising\": true,\r\n    \"show_address_to_public\": true,\r\n    \"buyer_brkg_commission\": \"2.5\",\r\n    \"buyer_brkg_commission_comments\": \"Standard terms\",\r\n    \"seller_commission\": \"3.0\",\r\n    \"year_built\": 2008,\r\n    \"effective_year_built\": 2010,\r\n    \"effective_year_built_source\": \"City Records\",\r\n\r\n    \"virtual_tour_1_url\": \"https://example.com/tour1\",\r\n    \"virtual_tour_2_url\": \"https://example.com/tour2\",\r\n    \"virtual_tour_1_description\": \"Lobby and amenities\",\r\n    \"virtual_tour_2_description\": \"Full suite walkthrough\",\r\n\r\n    \"add_tax_id\": \"TX123456\",\r\n\r\n    \"lag\": \"LAG001\",\r\n    \"broker_name\": \"Jane Smith\",\r\n    \"broker_phone\": \"123-456-7890\",\r\n    \"broker_firm_name\": \"Sunset Realty\",\r\n    \"broker_firm_phone\": \"555-111-2222\",\r\n    \"brokerage_firm_name\": \"Sunset Group\",\r\n    \"brokerage_firm_phone\": \"555-333-4444\",\r\n    \"co_broker_id\": \"COB123\",\r\n    \"co_office_id\": \"COO456\",\r\n    \"co_broker_name\": \"Jim Doe\",\r\n    \"co_broker_phone\": \"321-654-0987\",\r\n    \"co_broker_firm_name\": \"CoAgent Realty\",\r\n    \"co_broker_firm_phone\": \"987-654-3210\",\r\n    \"co_brokerage_firm_name\": \"CoAgent Group\",\r\n    \"co_brokerage_firm_phone\": \"888-777-6666\",\r\n\r\n    \"floor_covering\": \"Wood,Tile\",\r\n    \"water_source\": \"Public\",\r\n    \"internet_service_provider\": \"AT&T Fiber\",\r\n    \"public_transit_nearby\": \"Yes\",\r\n    \"irrigation_comments\": \"Smart irrigation system\",\r\n\r\n    \"homeowners_association\": \"Yes\",\r\n    \"hoa_dues\": 300.0,\r\n    \"hoa_due_freq\": \"Monthly\",\r\n\r\n    \"school_district\": \"LA Unified\",\r\n    \"elementary_school\": \"Downtown Elementary\",\r\n    \"junior_high_middle_school\": \"Midtown Junior High\",\r\n    \"water_company\": \"LA Water Dept\",\r\n    \"power_company\": \"SCE\",\r\n    \"cable_tv_provider\": \"Spectrum\",\r\n    \"owners_name\": \"Alice Johnson\",\r\n    \"owners_name_2\": \"Bob Johnson\",\r\n    \"owners_phone\": \"123-321-1234\",\r\n    \"owners_city_and_state\": \"Santa Monica, CA\",\r\n    \"occupants_name\": \"Tenant X\",\r\n    \"occupant_type\": \"Tenant\",\r\n    \"phone_to_show\": \"111-222-3333\",\r\n\r\n    \"lot_details\": \"Level Lot\",\r\n    \"waterfront\": false,\r\n    \"site_features\": \"Balcony,Garden\",\r\n    \"sewer\": \"City Sewer\",\r\n    \"view\": \"City Lights\",\r\n    \"no_of_garage_spaces\": 2,\r\n    \"no_of_uncovered_spaces\": 1,\r\n    \"total_number_of_parking_spaces\": 3,\r\n\r\n    \"no_stories_in_bldg\": 4,\r\n    \"total_no_of_units\": 20,\r\n    \"exterior\": \"Stucco\",\r\n    \"roof\": \"Tile\",\r\n\r\n    \"energy_source\": \"Electric\",\r\n    \"heating_cooling\": \"Central A/C\",\r\n    \"amenities\": \"Pool,Gym\",\r\n    \"leased_items\": \"Solar Panels\",\r\n\r\n    \"tax_expenses\": 6000,\r\n    \"insurance_expenses\": 1800,\r\n    \"water_sewage_garbage\": 950,\r\n    \"electrical_expenses\": 1100,\r\n    \"heating_expenses\": 750,\r\n    \"other_expenses\": 500,\r\n    \"total_expenses\": 11100,\r\n    \"gross_scheduled_income\": 140000,\r\n    \"vacancy_rate\": 0.05,\r\n    \"gross_adjusted_income\": 133000,\r\n    \"net_operating_income\": 121900,\r\n    \"cap_rate\": 0.07,\r\n    \"gross_rent_multiple\": 8.2,\r\n    \"tax_year\": 2024\r\n  },\r\n\r\n  \"street_hsn\": \"432\",\r\n  \"community\": \"Vista Hills\",\r\n  \"modifier\": \"SE\",\r\n  \"direction\": \"South\",\r\n\r\n  \"tax_id\": \"TX098765\",\r\n  \"preliminary_title_ordered\": true,\r\n  \"firpta_withholding_required\": false,\r\n\r\n  \"lot_number\": \"20\",\r\n  \"block\": \"B2\",\r\n  \"plat_subdivision_building_name\": \"Skyview Estates\",\r\n  \"map_book\": \"Book 10\",\r\n  \"map_page\": \"Page 15\",\r\n  \"top_map_coord\": 123.0,\r\n  \"side_map_coord\": 456.0,\r\n\r\n  \"seller_date\": \"2025-06-01\",\r\n\r\n  \"sewer_company\": \"Metro Sewer\",\r\n  \"bank_re_owned\": false,\r\n  \"auction\": false,\r\n  \"third_party_approval_required\": false,\r\n\r\n  \"no_of_carport_spaces\": 1,\r\n\r\n  \"total_rentable_square_feet\": 4500,\r\n  \"units_below_grade\": 1,\r\n  \"foundation\": \"Concrete Slab\",\r\n\r\n  \"built_green\": \"Yes\",\r\n  \"leed\": \"Yes\",\r\n  \"northwest_energy_star\": \"Yes\",\r\n  \"hers_index_score\": 65,\r\n  \"green_certification\": \"LEED Gold\",\r\n\r\n  \"created_at\": \"2025-06-27T12:00:00Z\",\r\n  \"updated_at\": \"2025-06-27T12:00:00Z\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/hotel/post/",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"hotel",
+								"post",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hote_GET",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUxMDc1NjIxLCJpYXQiOjE3NTEwNzM4MjEsImp0aSI6IjhmZWQxZDQ5YTgzOTQzOGQ5NjI2MDYzODBjMTZhYmQzIiwidXNlcl9pZCI6MTN9.oERytGb381f_z5brH0L5HA35piqtWiaUe4oPdhO_sts",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseurl}}/hotel/get?id=1",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"hotel",
+								"get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Subscription",
+			"item": [
+				{
+					"name": "Subscribe",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUxMzY3MjE5LCJpYXQiOjE3NTExMDgwMTksImp0aSI6IjA3MGZmZjllZTYzYzQ3ODc5NGQ2YmYxZjc1MGQ3MjUwIiwidXNlcl9pZCI6OH0.PEfH3B7SzDlgMqlNSOMxAf0ZW1a9h2ZtXWhcRPv53KE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"plan_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{quentin}}/subscribe/",
+							"host": [
+								"{{quentin}}"
+							],
+							"path": [
+								"subscribe",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscription Plans",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUxMzY3MjE5LCJpYXQiOjE3NTExMDgwMTksImp0aSI6IjA3MGZmZjllZTYzYzQ3ODc5NGQ2YmYxZjc1MGQ3MjUwIiwidXNlcl9pZCI6OH0.PEfH3B7SzDlgMqlNSOMxAf0ZW1a9h2ZtXWhcRPv53KE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"plan_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{quentin}}/subscription-plans/",
+							"host": [
+								"{{quentin}}"
+							],
+							"path": [
+								"subscription-plans",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}

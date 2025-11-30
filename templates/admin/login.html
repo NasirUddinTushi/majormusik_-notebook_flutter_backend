@@ -1,0 +1,302 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+            radial-gradient(circle at 0% 0%, #22c55e15, transparent 55%),
+            radial-gradient(circle at 100% 0%, #0ea5e915, transparent 55%),
+            radial-gradient(circle at 0% 100%, #f9731615, transparent 55%),
+            radial-gradient(circle at 100% 100%, #8b5cf615, transparent 55%),
+            #020617;
+    }
+
+    html[data-theme="light"] body {
+        background:
+            radial-gradient(circle at 0% 0%, #22c55e25, transparent 55%),
+            radial-gradient(circle at 100% 0%, #0ea5e925, transparent 55%),
+            radial-gradient(circle at 0% 100%, #f9731625, transparent 55%),
+            radial-gradient(circle at 100% 100%, #8b5cf625, transparent 55%),
+            #f1f5f9;
+    }
+
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 16px;
+    }
+
+    .login-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        max-width: 960px;
+        width: 100%;
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        box-shadow:
+            0 24px 60px rgba(15, 23, 42, 0.9),
+            0 0 0 1px rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(24px);
+    }
+
+    html[data-theme="light"] .login-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: rgba(148, 163, 184, 0.4);
+        box-shadow:
+            0 24px 60px rgba(15, 23, 42, 0.18),
+            0 0 0 1px rgba(148, 163, 184, 0.15);
+    }
+
+    .login-main {
+        padding: 32px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .login-side {
+        padding: 32px 28px;
+        background: radial-gradient(circle at top, #22c55e33, transparent 55%),
+                    radial-gradient(circle at bottom, #0ea5e933, transparent 55%),
+                    #020617;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .login-side {
+        background: radial-gradient(circle at top, #22c55e22, transparent 55%),
+                    radial-gradient(circle at bottom, #0ea5e922, transparent 55%),
+                    #0f172a;
+        color: #e5e7eb;
+    }
+
+    .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.6);
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .brand-badge span.dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 10px #22c55e;
+    }
+
+    .login-title {
+        font-size: 1.9rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #38bdf8, #a855f7);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    html[data-theme="light"] .login-title {
+        background: linear-gradient(90deg, #0ea5e9, #6366f1);
+        -webkit-background-clip: text;
+    }
+
+    .login-subtitle {
+        font-size: 0.95rem;
+        opacity: 0.75;
+    }
+
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 8px;
+    }
+
+    .form-row label {
+        display: block;
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+        opacity: 0.8;
+    }
+
+    .form-row input {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        padding: 9px 10px;
+        font-size: 0.9rem;
+        background: rgba(15, 23, 42, 0.8);
+        color: #e5e7eb;
+    }
+
+    html[data-theme="light"] .form-row input {
+        background: rgba(248, 250, 252, 0.95);
+        color: #020617;
+    }
+
+    .form-row input:focus {
+        outline: none;
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 1px #38bdf8;
+    }
+
+    .login-button {
+        margin-top: 10px;
+        width: 100%;
+        border-radius: 999px;
+        border: none;
+        padding: 9px 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background: linear-gradient(90deg, #0ea5e9, #6366f1);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 12px 25px rgba(56, 189, 248, 0.55);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .login-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 32px rgba(56, 189, 248, 0.75);
+    }
+
+    .login-footer {
+        margin-top: 12px;
+        font-size: 0.78rem;
+        opacity: 0.6;
+        text-align: center;
+    }
+
+    .side-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 16px;
+        margin-bottom: 10px;
+    }
+
+    .side-text {
+        font-size: 0.88rem;
+        opacity: 0.75;
+        max-width: 260px;
+    }
+
+    .side-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .pill {
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        font-size: 0.75rem;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .login-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .login-side {
+            display: none;
+        }
+        .login-main {
+            padding: 26px 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <!-- LEFT: FORM -->
+        <div class="login-main">
+            <div class="brand-badge">
+                <span class="dot"></span>
+                <span>Journya Admin</span>
+            </div>
+
+            <div>
+                <div class="login-title">{% trans "Welcome back" %}</div>
+                <p class="login-subtitle">
+                    {% trans "Sign in to access your Journya analytics & admin controls." %}
+                </p>
+            </div>
+
+            {% if form.errors %}
+                <p style="color:#f97373; font-size:0.8rem;">
+                    {% trans "Please enter the correct email and password." %}
+                </p>
+            {% endif %}
+
+            <form action="{{ form_url }}" method="post" class="login-form" id="login-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <label for="id_username">{% trans "Email" %}</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="form-row">
+                    <label for="id_password">{% trans "Password" %}</label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="login-button">
+                    {% trans "Sign in" %}
+                </button>
+
+                <input type="hidden" name="next" value="{{ next }}">
+            </form>
+
+            <div class="login-footer">
+                © {{ current_year|default:2025 }} Journya • Internal use only
+            </div>
+        </div>
+
+        <!-- RIGHT: BRAND / INFO PANEL -->
+        <div class="login-side">
+            <div>
+                <img src="{% static 'admin/img/icon-unknown.svg' %}" alt="" style="width:40px;height:40px;opacity:0.8;">
+                <div class="side-title">
+                    Journya Control Center
+                </div>
+                <p class="side-text">
+                    Track user moods, journal activity & support tickets from one clean, minimal dashboard —
+                    fully optimized for focus.
+                </p>
+
+                <div class="side-badges">
+                    <div class="pill">📊 Real-time analytics</div>
+                    <div class="pill">🧠 Mood insights</div>
+                    <div class="pill">💬 Support tickets</div>
+                    <div class="pill">🔐 Secure admin</div>
+                </div>
+            </div>
+
+            <div style="font-size:0.75rem; opacity:0.6; margin-top:24px;">
+                Tip: use the sidebar theme switch to match your workspace lighting.
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

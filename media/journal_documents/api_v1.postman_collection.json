@@ -1,0 +1,1998 @@
+{
+	"info": {
+		"_postman_id": "57c86626-3313-48e7-9cd4-cada3701ca92",
+		"name": "api_v1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41651076",
+		"_collection_link": "https://ihsan5987django.postman.co/workspace/ihsan5987_django~b1357e38-087d-49f8-b4f7-e31362d9e384/collection/23768054-57c86626-3313-48e7-9cd4-cada3701ca92?action=share&source=collection_link&creator=41651076"
+	},
+	"item": [
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "Sign Up",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Farhan Shahriar\",\r\n  \"email\": \"fdaily.cse@gmail.com\",\r\n  \"password\": \"choyon1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/signup/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"signup",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"fdaily.cse@gmail.com\",\r\n  \"otp\": \"1855\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/verify_otp/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"verify_otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Signup Resend OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"rafi@gmail.com\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/resend_otp/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"resend_otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sign In",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {\r",
+									"    const responseJson = pm.response.json();\r",
+									"    const accessToken = responseJson.token;\r",
+									"    if (accessToken) {\r",
+									"        pm.environment.set(\"authToken\", accessToken);\r",
+									"        console.log(\"Token set successfully:\", accessToken);\r",
+									"    } else {\r",
+									"        console.error(\"Access token not found in the response.\");\r",
+									"    }\r",
+									"} else {\r",
+									"    console.error(\"Request failed with status:\", pm.response.code);\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"fdaily.cse@gmail.com\",\r\n  \"password\": \"choyon1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/signin/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"signin",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"mirefif782@dlbazi.com\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/forgot_password/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"forgot_password",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Reset Password OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"mirefif782@dlbazi.com\",\r\n  \"otp\": \"8769\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/verify_reset_otp/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"verify_reset_otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Resend OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"towhidulislam.mail@gmail.com\"\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/resend_otp/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"resend_otp",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"mirefif782@dlbazi.com\",\r\n  \"otp\": \"8769\",\r\n  \"new_password\": \"1234567\",\r\n  \"confirm_password\": \"1234567\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/reset_password/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"reset_password",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"token\": \"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/logout/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"logout",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home",
+			"item": [
+				{
+					"name": "Trending News Details",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/trending-news/1/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"trending-news",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Trending News",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/trending-news/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"trending-news",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Recommendation Topics",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/recommendation-news/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"recommendation-news",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Recommendation Topics Details",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/recommendation-news/3/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"recommendation-news",
+								"3",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Community Hub",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/posts/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"posts",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Results",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/searches/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"searches",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Me",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/update-me/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"update-me",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/home/posts/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"posts",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "General Notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/notifications/general/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"notifications",
+								"general",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "System Notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/notifications/system/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"notifications",
+								"system",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Interests",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"interests\": [\"general\", \"business\", \"technology\", \"entertainment\", \"sports\", \"science\", \"health\", \"world\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/home/user_interests/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"home",
+								"user_interests",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profiles",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/profiles/profile/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/profiles/profile/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/choyo/Downloads/Telegram Desktop/photo_2025-05-31_11-20-34.jpg"
+								},
+								{
+									"key": "name",
+									"value": "Choyon Bro",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/profile/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/profiles/my-posts/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"my-posts",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit My Posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "How to start football content?",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "football",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "gfegh54qtehbfdgvberaght",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/choyo/Downloads/iron-man-cannon-marvel-pc-yakgjre66d227bqw.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/my-posts/110/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"my-posts",
+								"110",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete My Posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/my-posts/59/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"my-posts",
+								"59",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FAQ List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/profiles/faqs/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"faqs",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "FAQ Category List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/profiles/faq-categories/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"faq-categories",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search FAQ",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/faqs/?search=How to",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"faqs",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "How to"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filter FAQ Category",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/faqs/?category=Artical",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"faqs",
+								""
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "Artical"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Contact Us",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/contact-us/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"contact-us",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Notification Settings",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"comments_on_posts\": false,\r\n  \"like_on_comments\": true,\r\n  \"trending_topics\": true,\r\n  \"my_recommendations\": false,\r\n  \"posts_on_my_interests\": false\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/profiles/notifiaction/settings/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"profiles",
+								"notifiaction",
+								"settings",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "community hub",
+			"item": [
+				{
+					"name": "Community Posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/community/posts/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"posts",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add New Post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "10 Budget Laptops Perfect for Students in 2025",
+									"type": "text"
+								},
+								{
+									"key": "category",
+									"value": "Computers",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "In 2025, students are looking for affordable yet powerful laptops that can handle everyday academic tasks, entertainment, and light creative work. In this article, we’ve listed 10 of the best budget laptops that offer great value for money. From battery life to performance and portability, here’s what makes each of these laptops student-friendly...\n\n1. Acer Aspire 5 – Great all-rounder under $500\n\n2. HP Pavilion x360 – Touchscreen convertible for flexible use\n\n3. Lenovo IdeaPad 3 – Lightweight with solid battery life",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": [
+										"/C:/Users/choyo/Downloads/how-to-start-a-sports-blog.png",
+										"/C:/Users/choyo/Downloads/software-developer-programming-code-abstract-computer-script-code-selective-focus_372999-1037.avif"
+									]
+								}
+							]
+						},
+						"url": {
+							"raw": "{{ihsan}}/community/posts/create/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"posts",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Details",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/community/posts/110/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"posts",
+								"110",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Comment List (X)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/community/post/60/comments/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"post",
+								"60",
+								"comments",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Comment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"post\": 81,\r\n    \"text\": \"from admin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/community/comment/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"comment",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Comment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"text\" : \"Amazing content pro max\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/community/comment/13/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"comment",
+								"13",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"text\" : \"Amazing content pro max\"\r\n}"
+						},
+						"url": {
+							"raw": "{{ihsan}}/community/comment/35/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"comment",
+								"35",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Comment Like & Unlike",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/community/comment/like/83/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"comment",
+								"like",
+								"83",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Comment Report",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"reason\": \"spam\",\r\n    \"message\": \"fuckkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/community/comment/31/report/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"community",
+								"comment",
+								"31",
+								"report",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "General",
+					"item": [
+						{
+							"name": "General Notification (X)",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/general/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"general",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Notification unread-count",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/general/unread-count/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"general",
+										"unread-count",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Notification mark-as-read",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{ihsan}}/notifications/general/1006/mark-as-read/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"general",
+										"1006",
+										"mark-as-read",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Notification mark-all-as-read",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{ihsan}}/notifications/general/mark-all-as-read/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"general",
+										"mark-all-as-read",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "System",
+					"item": [
+						{
+							"name": "System Notification",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/system/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"system",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "System Notification Unread Count",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/system/unread-count/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"system",
+										"unread-count",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "System Notification Mark all Read",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/system/mark-all-as-read/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"system",
+										"mark-all-as-read",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "System Notification Mark as Read",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{authToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{ihsan}}/notifications/system/mark-all-as-read/",
+									"host": [
+										"{{ihsan}}"
+									],
+									"path": [
+										"notifications",
+										"system",
+										"mark-all-as-read",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Register device",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/notifications/register/device/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"notifications",
+								"register",
+								"device",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Device",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ihsan}}/notifications/device/delete/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"notifications",
+								"device",
+								"delete",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Subscriptions",
+			"item": [
+				{
+					"name": "All Packages",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/packages/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"packages",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Single Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/package/12/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"package",
+								"12",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All Subscriptions",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/subscription-list/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"subscription-list",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Active Subscription",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/user/active-subscription/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"user",
+								"active-subscription",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Subscription",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/subscribe/12/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"subscribe",
+								"12",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "switch package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/subscribe/13/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"subscribe",
+								"13",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancle Subscription",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{authToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{ihsan}}/subscriptions/cancel/92/",
+							"host": [
+								"{{ihsan}}"
+							],
+							"path": [
+								"subscriptions",
+								"cancel",
+								"92",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

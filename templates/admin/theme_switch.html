@@ -1,0 +1,136 @@
+<style>
+    .theme-glass-toggle {
+        margin: 8px 10px 4px 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(148, 163, 184, 0.06);
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        transition: all 0.25s ease;
+    }
+
+    .theme-glass-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.35);
+        border-color: rgba(96, 165, 250, 0.8);
+    }
+
+    .theme-glass-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.8rem;
+    }
+
+    .theme-glass-title {
+        font-weight: 600;
+    }
+
+    .theme-glass-sub {
+        opacity: 0.6;
+        font-size: 0.75rem;
+    }
+
+    .theme-switch-pill {
+        position: relative;
+        width: 56px;
+        height: 26px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 0% 0%, #22c55e33, #0f172a);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        padding: 2px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+    }
+
+    .theme-switch-knob {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        transform: translateX(0);
+        transition: all 0.25s ease;
+    }
+
+    .theme-switch-pill.dark .theme-switch-knob {
+        transform: translateX(28px);
+        background: #0f172a;
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.9);
+        color: #e5e7eb;
+    }
+
+    .theme-switch-pill-icon {
+        flex: 1;
+        font-size: 0.8rem;
+        opacity: 0.4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .theme-switch-pill.dark .icon-sun {
+        opacity: 0.3;
+    }
+
+    .theme-switch-pill.dark .icon-moon {
+        opacity: 1;
+    }
+</style>
+
+<div id="journyaThemeToggle" class="theme-glass-toggle">
+    <div class="theme-glass-meta">
+        <div class="theme-glass-title" id="themeLabel">Dark Mode</div>
+        <div class="theme-glass-sub" id="themeHint">Click to switch</div>
+    </div>
+
+    <div class="theme-switch-pill" id="themePill">
+        <div class="theme-switch-pill-icon icon-sun">☀️</div>
+        <div class="theme-switch-knob" id="themeKnob">🌙</div>
+        <div class="theme-switch-pill-icon icon-moon">🌙</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const STORAGE_KEY = "UNFOLD_THEME";
+        const toggle = document.getElementById("journyaThemeToggle");
+        const label  = document.getElementById("themeLabel");
+        const hint   = document.getElementById("themeHint");
+        const pill   = document.getElementById("themePill");
+
+        function applyState() {
+            const theme = localStorage.getItem(STORAGE_KEY) || "light";
+            const isDark = theme === "dark";
+
+            label.textContent = isDark ? "Light Mode" : "Dark Mode";
+            hint.textContent  = isDark ? "Switch to light experience" : "Switch to dark experience";
+
+            if (isDark) {
+                pill.classList.add("dark");
+            } else {
+                pill.classList.remove("dark");
+            }
+        }
+
+        applyState();
+
+        toggle.addEventListener("click", function () {
+            const current = localStorage.getItem(STORAGE_KEY) || "light";
+            const next = current === "light" ? "dark" : "light";
+            localStorage.setItem(STORAGE_KEY, next);
+            applyState();
+            location.reload();
+        });
+    });
+</script>

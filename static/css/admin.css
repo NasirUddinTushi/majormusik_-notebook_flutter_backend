@@ -1,0 +1,28 @@
+/* Glass panels */
+.card {
+  border-radius: 18px;
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  background: rgba(51, 65, 85, 0.55);
+}
+
+/* Sidebar polishing */
+.sidebar {
+  background: rgba(15, 23, 42, 0.9) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* Badge animation */
+.badge {
+  transition: 0.2s;
+}
+.badge:hover {
+  transform: scale(1.05);
+}

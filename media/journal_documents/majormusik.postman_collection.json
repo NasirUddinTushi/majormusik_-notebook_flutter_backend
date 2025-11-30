@@ -1,0 +1,1131 @@
+{
+	"info": {
+		"_postman_id": "88f0f82b-1138-49b8-84b7-5531b02f9c2a",
+		"name": "majormusik",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46545164",
+		"_collection_link": "https://code-hydra.postman.co/workspace/Code-Hydra-Workspace~68de05c6-6e74-4bb9-8301-84f9dac98f71/collection/26249424-88f0f82b-1138-49b8-84b7-5531b02f9c2a?action=share&source=collection_link&creator=46545164"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const data = JSON.parse(pm.response.body)\r",
+									"\r",
+									"console.log(data)\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"12345678@@\",\r\n  \"confirm_password\": \"12345678@@\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/accounts/register/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"accounts",
+								"register",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"test@gmail.com\",\r\n  \"password\": \"12345678@@\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/login/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"login",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0NjIyLCJpYXQiOjE3NTI1NTM4MjIsImp0aSI6ImQ0YzU1MjcxMDY1NDRlNDFiZTUyN2JjZTRiMjgxOGZlIiwidXNlcl9pZCI6Mn0.EBG2aqha3XbNeyw1YBjuQDob1uBgFCn0DrAVzQzSZUU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/accounts/profile/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"accounts",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile_updated",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0NjIyLCJpYXQiOjE3NTI1NTM4MjIsImp0aSI6ImQ0YzU1MjcxMDY1NDRlNDFiZTUyN2JjZTRiMjgxOGZlIiwidXNlcl9pZCI6Mn0.EBG2aqha3XbNeyw1YBjuQDob1uBgFCn0DrAVzQzSZUU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "first_name",
+									"value": "Imran",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "Uddin",
+									"type": "text"
+								},
+								{
+									"key": "avatar ",
+									"type": "file",
+									"src": "/C:/Users/Nasir Uddin/Downloads/happy.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/accounts/profile/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"accounts",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CMS",
+			"item": [
+				{
+					"name": "All Static Pages/Privacy and Terms",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/support/static-pages/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"support",
+								"static-pages",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All FAQs (Public)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/support/faqs/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"support",
+								"faqs",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"issue_type\": \"Payment\",\r\n  \"subject\": \"Facing Subscription Decline\",\r\n  \"description\": \"My card failed during payment. Please help.\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/support/tickets/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"support",
+								"tickets",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Message to Ticket",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ticket\": \"68355240-9962-4d5b-82b2-733a3003a1f5\",\r\n  \"message\": \"Any updates on my issue?\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/support/ticket-messages/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"support",
+								"ticket-messages",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Tickets (for logged in user)",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/support/tickets/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"support",
+								"tickets",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Journal",
+			"item": [
+				{
+					"name": "Create Journal",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "My Day mood",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Today was great.",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "completed",
+									"type": "text"
+								},
+								{
+									"key": "mode",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "tags",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "image_files",
+									"type": "file",
+									"src": "/C:/Users/Nasir Uddin/Downloads/happy.jpg"
+								},
+								{
+									"key": "document_files",
+									"type": "file",
+									"src": [
+										"/C:/Users/Nasir Uddin/Downloads/document.pdf",
+										"/C:/Users/Nasir Uddin/Downloads/joynal_postman_collection.json",
+										"/C:/Users/Nasir Uddin/Downloads/avatar.webp"
+									]
+								},
+								{
+									"key": "tags",
+									"value": "2",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All Journals",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTY1OTk0LCJpYXQiOjE3NTMxNTUxOTQsImp0aSI6IjA2NDFjNmNhZGFmMjRmYzZhMWJhOGYzNTdjYWY3ZjJjIiwidXNlcl9pZCI6MX0.oWlYeugs6HSAA22yahQ5mFiHJUyFaRdC6g_Zn3rFNRc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/5/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"5",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Public Journals",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/?public=true/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "My Day",
+									"disabled": true
+								},
+								{
+									"key": "mode",
+									"value": "happy",
+									"disabled": true
+								},
+								{
+									"key": "tags",
+									"value": "family",
+									"disabled": true
+								},
+								{
+									"key": "ordering",
+									"value": "-created_at",
+									"disabled": true
+								},
+								{
+									"key": "ordering",
+									"value": "created_at",
+									"disabled": true
+								},
+								{
+									"key": "public",
+									"value": "true/"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Journal Detail (Retrieve)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/1/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Journal",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTAzMDI2LCJpYXQiOjE3NTI0OTIyMjYsImp0aSI6IjA4MjhlZWUyYjllMTQyYTZiOTJkMjhhMDBlNThiNzc3IiwidXNlcl9pZCI6Mn0.pocbtVcbUNE5Vc9lmpCqXa9iN7Wb4sm_EMIhJNYo170",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Evening Review",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "End of day check-in",
+									"type": "text"
+								},
+								{
+									"key": "tags",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "tags",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "mod",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/1/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"1",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bookmark toggle",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/1/bookmark/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"1",
+								"bookmark",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bookmark List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/1/bookmark/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"1",
+								"bookmark",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Journal",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNDA4MjcyLCJpYXQiOjE3NTIzOTc0NzIsImp0aSI6IjcyNGM1NDEwODYzYzQ5Y2Q5ZjkzMTNmMWQ0OTQ1OWE2IiwidXNlcl9pZCI6Mn0.G7RQv6xKKITzGzad0EEMDupuj7XPAACeD13BkZo7ooE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/2/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"2",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Modes",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/modes",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"modes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Tags",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNDg3MTAzLCJpYXQiOjE3NTI0NzYzMDMsImp0aSI6IjJhZDFkOWVmYjZkYjRmZjQ5ZTAzMDVjMDJkNmUzNWRjIiwidXNlcl9pZCI6Mn0.4Y5Ci10EevuvAne77nPdozElzi_82U5P-ClIFMmPm14",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Productivity\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/tags/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"tags",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "All Tags",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNTY0OTEwLCJpYXQiOjE3NTI1NTQxMTAsImp0aSI6IjM5ZWEwZGFkZTY4YTQzYmE4NDQ2N2MyNTQwYTE1NGI3IiwidXNlcl9pZCI6Mn0.R0uxT48ec5LbioFju7Z7gv2MlagIQdv8nKucq9RMatk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/journal/tags",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"journal",
+								"tags"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Analytics",
+			"item": [
+				{
+					"name": "Calendar Moods",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTc2OTU5LCJpYXQiOjE3NTMxNjYxNTksImp0aSI6IjMzYWE1MDA3YzUzMzRmMGVhNzBjMzdkYWE0NDUzNGRiIiwidXNlcl9pZCI6MX0.fDEROy3TAJCG548ZhANB-qfUE2rnPVSoikbGPjs92_M",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/calendar-moods/?month=7&year=2025",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"calendar-moods",
+								""
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "7"
+								},
+								{
+									"key": "year",
+									"value": "2025"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Summary Stats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTA4MDk1LCJpYXQiOjE3NTMwOTcyOTUsImp0aSI6IjU4YTY4ZjQ0MDVmYTRjMTQ4ZTg3NzA0YTBhOWMxOTY1IiwidXNlcl9pZCI6MX0.pEMpshgK707QHO6ADi3Th6VmS6NYS7H9SR96zI7Y6Sg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/summary-stats/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"summary-stats",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Insights",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTA4MDk1LCJpYXQiOjE3NTMwOTcyOTUsImp0aSI6IjU4YTY4ZjQ0MDVmYTRjMTQ4ZTg3NzA0YTBhOWMxOTY1IiwidXNlcl9pZCI6MX0.pEMpshgK707QHO6ADi3Th6VmS6NYS7H9SR96zI7Y6Sg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/insights/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"insights",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Achievements",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTA4MDk1LCJpYXQiOjE3NTMwOTcyOTUsImp0aSI6IjU4YTY4ZjQ0MDVmYTRjMTQ4ZTg3NzA0YTBhOWMxOTY1IiwidXNlcl9pZCI6MX0.pEMpshgK707QHO6ADi3Th6VmS6NYS7H9SR96zI7Y6Sg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/achievements/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"achievements",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pie Chart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTA4MDk1LCJpYXQiOjE3NTMwOTcyOTUsImp0aSI6IjU4YTY4ZjQ0MDVmYTRjMTQ4ZTg3NzA0YTBhOWMxOTY1IiwidXNlcl9pZCI6MX0.pEMpshgK707QHO6ADi3Th6VmS6NYS7H9SR96zI7Y6Sg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/mood-trends/pie/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"mood-trends",
+								"pie",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Line Chart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzMTA4MDk1LCJpYXQiOjE3NTMwOTcyOTUsImp0aSI6IjU4YTY4ZjQ0MDVmYTRjMTQ4ZTg3NzA0YTBhOWMxOTY1IiwidXNlcl9pZCI6MX0.pEMpshgK707QHO6ADi3Th6VmS6NYS7H9SR96zI7Y6Sg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/mood-trends/line/",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"mood-trends",
+								"line",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000/api/",
+			"type": "string"
+		},
+		{
+			"key": "live",
+			"value": "https://majormusik.softvencealpha.com/api/",
+			"type": "string"
+		},
+		{
+			"key": "email",
+			"value": ""
+		},
+		{
+			"key": "password",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}

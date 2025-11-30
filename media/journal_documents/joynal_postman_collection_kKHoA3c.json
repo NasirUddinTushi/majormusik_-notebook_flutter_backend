@@ -1,0 +1,132 @@
+{
+    "info": {
+        "name": "Joynal API Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Journal",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer <your_token>"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"My First Entry\",\n    \"mode\": 2,\n    \"tags\": 4,\n    \"description\": \"Today was a productive day.\",\n    \"status\": \"Happy and calm\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/journals/",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "journals"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get All Journals",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer <your_token>"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/journals/",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "journals"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Journal by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer <your_token>"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/journals/1/",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "journals",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Update Journal",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer <your_token>"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Updated Title\",\n    \"description\": \"Modified text\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/journals/1/",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "journals",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Delete Journal",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer <your_token>"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/journals/1/",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "journals",
+                        "1"
+                    ]
+                }
+            }
+        }
+    ]
+}

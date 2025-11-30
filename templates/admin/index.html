@@ -1,0 +1,321 @@
+{% extends "unfold/layouts/base.html" %}
+
+{% block breadcrumb %}
+<div class="mb-4">
+    <div
+        style="
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00e1ff, #8f00ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        "
+    >
+        Journya Admin Dashboard
+    </div>
+    <p style="opacity: 0.7; margin-top: 4px;">
+        Insightful analytics & growth overview
+    </p>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ------------------------ GLOBAL STYLE ------------------------ -->
+
+<style>
+
+    :root {
+        --journya-accent-1: #00e1ff;
+        --journya-accent-2: #8f00ff;
+    }
+
+    .card-premium {
+        background: var(--unfold-card-bg);
+        border-radius: 18px;
+        padding: 22px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, .25);
+        transition: .25s ease;
+        position: relative;
+    }
+
+    .card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 35px rgba(15, 23, 42, .4);
+        border-color: rgba(255,255,255,0.2);
+    }
+
+    html[data-theme="light"] .card-premium {
+        border-color: rgba(15, 23, 42, 0.08);
+        box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    }
+
+    html[data-theme="light"] .card-premium:hover {
+        box-shadow: 0 10px 22px rgba(0,0,0,.18);
+    }
+
+    .card-premium::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 18px;
+        padding: 1px;
+        background: linear-gradient(135deg,#00e1ff55,#8f00ff55);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                        linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+                mask-composite: exclude;
+        opacity: .45;
+        pointer-events: none;
+    }
+
+    .kpi-title {
+        font-size: .85rem;
+        opacity: .65;
+        margin-bottom: 6px;
+        font-weight: 500;
+    }
+
+    .kpi-value {
+        font-size: 1.9rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        color: var(--unfold-foreground);
+    }
+
+    .kpi-sub {
+        font-size: .75rem;
+        opacity: .55;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+</style>
+
+
+<!-- ------------------------ KPI CARDS ------------------------ -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+    <div class="card-premium">
+        <div class="kpi-title">Total Users</div>
+        <div class="kpi-value" data-count="{{ stats.total_users }}">0</div>
+        <div class="kpi-sub">All registered users</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">Active Users</div>
+        <div class="kpi-value" data-count="{{ stats.active_users }}">0</div>
+        <div class="kpi-sub">Active this period</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">Total Journals</div>
+        <div class="kpi-value" data-count="{{ stats.total_journals }}">0</div>
+        <div class="kpi-sub">All time entries</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">Journals Today</div>
+        <div class="kpi-value" data-count="{{ stats.journals_today }}">0</div>
+        <div class="kpi-sub">Entries today</div>
+    </div>
+
+</div>
+
+
+<!-- ------------------------ TICKET KPI ROW ------------------------ -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+    <div class="card-premium">
+        <div class="kpi-title">Total Tickets</div>
+        <div class="kpi-value" data-count="{{ stats.total_tickets }}">0</div>
+        <div class="kpi-sub">All support tickets</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">Pending Tickets</div>
+        <div class="kpi-value" data-count="{{ stats.pending_tickets }}">0</div>
+        <div class="kpi-sub">Waiting response</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">In Progress</div>
+        <div class="kpi-value" data-count="{{ stats.in_progress_tickets }}">0</div>
+        <div class="kpi-sub">Being reviewed</div>
+    </div>
+
+    <div class="card-premium">
+        <div class="kpi-title">Resolved</div>
+        <div class="kpi-value" data-count="{{ stats.resolved_tickets }}">0</div>
+        <div class="kpi-sub">Solved issues</div>
+    </div>
+
+</div>
+
+
+<!-- ------------------------ TWO CHART ROW ------------------------ -->
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+
+    <!-- Mood Chart -->
+    <div class="card-premium">
+        <div class="section-title">😊 Mood Distribution</div>
+        <canvas id="moodChart" height="260"></canvas>
+    </div>
+
+    <!-- Journal -->
+    <div class="card-premium">
+        <div class="section-title">📘 Journal Activity (7 Days)</div>
+        <canvas id="journalChart" height="260"></canvas>
+    </div>
+
+</div>
+
+
+<!-- ------------------------ USER GROWTH ------------------------ -->
+
+<div class="card-premium mb-10">
+    <div class="section-title">📈 New User Growth (7 Days)</div>
+    <canvas id="userChart" height="280"></canvas>
+</div>
+
+
+<!-- ------------------------ TICKET TREND ------------------------ -->
+
+<div class="card-premium mb-10">
+    <div class="section-title">🎫 Tickets (7 Days)</div>
+    <canvas id="ticketTrendChart" height="280"></canvas>
+</div>
+
+<div class="card-premium mb-10">
+    <div class="section-title">📊 Tickets by Status</div>
+    <canvas id="ticketStatusChart" height="260"></canvas>
+</div>
+
+
+<!-- ------------------------ SCRIPTS ------------------------ -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // Count-Up Animation
+    document.querySelectorAll("[data-count]").forEach(el=>{
+        let target = Number(el.getAttribute("data-count"));
+        let current = 0;
+        let step = target / 40;
+
+        function animate(){
+            current += step;
+            if(current < target){
+                el.textContent = Math.round(current);
+                requestAnimationFrame(animate);
+            } else {
+                el.textContent = target;
+            }
+        }
+        animate();
+    });
+
+
+const moodLabels        = {{ mood_labels|safe }};
+const moodValues        = {{ mood_values|safe }};
+const daysLabels        = {{ days_labels|safe }};
+const journalCounts     = {{ journal_counts|safe }};
+const userDays          = {{ user_days|safe }};
+const userGrowth        = {{ user_growth|safe }};
+const ticketDays        = {{ ticket_days|safe }};
+const ticketCounts      = {{ ticket_counts|safe }};
+const ticketStatusLabels = {{ ticket_status_labels|safe }};
+const ticketStatusValues = {{ ticket_status_values|safe }};
+
+
+
+    // Mood Pie
+    new Chart(document.getElementById("moodChart"), {
+        type: "pie",
+        data: {
+            labels: moodLabels,
+            datasets: [{
+                data: moodValues,
+                backgroundColor: ["#f97316","#3b82f6","#22c55e","#a855f7","#eab308"]
+            }]
+        }
+    });
+
+    // Journal Line
+    new Chart(document.getElementById("journalChart"), {
+        type: "line",
+        data: {
+            labels: daysLabels,
+            datasets: [{
+                label: "Journals",
+                data: journalCounts,
+                borderColor: "#3b82f6",
+                backgroundColor: "rgba(59,130,246,.15)",
+                borderWidth: 3,
+                tension: .35,
+                fill: true
+            }]
+        }
+    });
+
+    // User Growth Line
+    new Chart(document.getElementById("userChart"), {
+        type: "line",
+        data: {
+            labels: userDays,
+            datasets: [{
+                label: "Users",
+                data: userGrowth,
+                borderColor: "#22c55e",
+                backgroundColor: "rgba(34,197,94,.15)",
+                borderWidth: 3,
+                tension: .35,
+                fill: true
+            }]
+        }
+    });
+
+    // Ticket Trend
+    new Chart(document.getElementById("ticketTrendChart"), {
+        type: "line",
+        data: {
+            labels: ticketDays,
+            datasets: [{
+                label: "Tickets",
+                data: ticketCounts,
+                borderColor: "#f97316",
+                backgroundColor: "rgba(249,115,22,.15)",
+                borderWidth: 3,
+                tension: .35,
+                fill: true
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("ticketStatusChart"), {
+        type: "bar",
+        data: {
+            labels: ticketStatusLabels,
+            datasets: [{
+                data: ticketStatusValues,
+                backgroundColor: ["#f97316","#3b82f6","#22c55e","#64748b"],
+                borderRadius: 6
+            }]
+        }
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,2299 @@
+{
+	"info": {
+		"_postman_id": "4ab0092f-d1b5-469f-863b-6a07f8392a54",
+		"name": "APP_V1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26249424",
+		"_collection_link": "https://code-hydra.postman.co/workspace/Code-Hydra-Workspace~68de05c6-6e74-4bb9-8301-84f9dac98f71/collection/26249424-4ab0092f-d1b5-469f-863b-6a07f8392a54?action=share&source=collection_link&creator=26249424"
+	},
+	"item": [
+		{
+			"name": "Authentication ",
+			"item": [
+				{
+					"name": "client signup",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"first_name\": \"Md\",\n  \"last_name\":\"Badsha\",\n  \"email\":\"badsha@gmail.com\",\n  \"password\":\"pass@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/clientsignup/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"clientsignup",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "staff signup",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\": \"Azizul \", \n    \"last_name\" : \"Hakim\",\n    \"email\": \"staff88@gmail.com\",\n    \"password\": \"pass@1234\",\n    \"phone_number\": \"2345\",\n    \"client_invitation_code\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{matteo}}v1/app/staffsignup/",
+							"host": [
+								"{{matteo}}v1"
+							],
+							"path": [
+								"app",
+								"staffsignup",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "signin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM4NjY0MzA5LCJpYXQiOjE3Mzg1Nzc5MDksImp0aSI6ImViM2E3YzA0Y2RhNzQyZTI5NGNmZWFkNmQwODQ3NDY0IiwidXNlcl9pZCI6Mjd9.vVV4F2VLOp8bYPyxOFZD30aCVx32B2jTqGVunRKJL44",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    //\"email\" : \"hucudok@mailinator.com\",\n   // \"password\" : \"Pa$$w0rd!\"\n\n  \t\"email\": \"staff7@gmail.com\",\n  \t\"password\": \"pass@1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/signin/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"signin",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc0NDk2NDM1NSwiaWF0IjoxNzQ0ODc3OTU1LCJqdGkiOiI1ZDYyMjY4Y2Q0MmE0MDExYjc4YWRlMDBmNDBhMTViMSIsInVzZXJfaWQiOjExfQ.qzavFMlMslCWu0eQ43ZLMHVKRz1PyEm3jxZLwvtIUNY\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/logout/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"logout",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Client ",
+			"item": [
+				{
+					"name": "Jobs",
+					"item": [
+						{
+							"name": "Application",
+							"item": [
+								{
+									"name": "pending vacancy application",
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "<<local>>v1/app/company/job/16/applications/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"16",
+												"applications",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "accept job request",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"status\":true // false for decline\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/2/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												"2",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "pending job application",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<<token>>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "checkin/checkout",
+							"item": [
+								{
+									"name": "checkin request",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<<token>>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/checkin/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												"checkin",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "checkout request",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<<token>>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/checkout/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												"checkout",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "accept checkout request",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<<token>>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"date\": \"2025-04-16\",\n  \"time\": \"16:00:00\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/checkout/1/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												"checkout",
+												"1",
+												""
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "accept checkin request",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "<<token>>",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "<<local>>v1/app/company/job/applications/checkin/18/",
+											"host": [
+												"<<local>>v1"
+											],
+											"path": [
+												"app",
+												"company",
+												"job",
+												"applications",
+												"checkin",
+												"18",
+												""
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "vacancy update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"job\": 19,\n    \"number_of_staff\": 10,\n    \"open_date\": \"2025-03-25\",\n    \"close_date\": \"2025-03-25\",\n    \"start_time\": \"12:32:45\",\n    \"end_time\": \"15:32:45\",\n    \"location\": \"Mirpur 10, Road7, House 305 Updated\",\n    \"job_status\": \"active\",\n    \"job_title\": 1,\n    \"uniform\": 1,\n    \"skills\": [\n        1\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/vacancy/15/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"vacancy",
+										"15",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "jobs update",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"vacancy_data\": [\n    {\n      \"number_of_staff\": 3,\n      \"open_date\": \"2025-02-16\",\n      \"close_date\": \"2025-02-17\",\n      \"start_time\": \"12:32:45\",\n      \"end_time\": \"15:32:45\",\n      \"location\": \"Mirpur 10, Road7, House 305\",\n      \"job_status\": \"active\",\n      \"job_title\": 2,\n      \"uniform\": 3,\n      \"skills\": [\n        1,\n        2\n      ]\n    }\n  ],\n  \"title\": \"test job from api\",\n  \"description\": \"descc\",\n  \"status\": true,\n  \"save_template\": false\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<matteo>>company/jobs/2/",
+									"host": [
+										"<<matteo>>company"
+									],
+									"path": [
+										"jobs",
+										"2",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "vacancy delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/vacancy/15/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"vacancy",
+										"15",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "jobs",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"vacancy_data\": [\n        {\n            \"number_of_staff\": 3,\n            \"open_date\": \"2025-03-23\",\n            \"close_date\": \"2025-03-23\",\n            \"start_time\": \"08:00:00\",\n            \"end_time\": \"16:00:00\",\n            \"location\": \"Mirpur 10, Road7, House 305\",\n            \"job_status\": \"active\",\n            \"job_title\": 2,\n            \"uniform\": null,\n            \"skills\": [\n                1\n            ],\n          \"invited_staff\": []\n        }\n    ],\n    \"title\": \"Hiring Alert\",\n    \"description\": \"descc\",\n    \"status\": false,\n    \"save_template\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/jobs/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"jobs",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "jobs delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM5MzUwMzY5LCJpYXQiOjE3MzkyNjM5NjksImp0aSI6IjcyZGE5ZDIwYmQ3MjQ1MTVhYTNmOGVkNmUwNWNjODFhIiwidXNlcl9pZCI6Mjd9.F9vQpepNtMv1vdL2MAARRxy8Sl-EdXnsLyS1g-uZGHE",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<matteo>>company/jobs/2/",
+									"host": [
+										"<<matteo>>company"
+									],
+									"path": [
+										"jobs",
+										"2",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Pending Actions",
+					"item": [
+						{
+							"name": "job applications",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/company/job/25/applications/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"25",
+										"applications",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "accept job applications",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": true // false for decline\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/job/applications/4/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"applications",
+										"4",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "job checkin request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/company/job/applications/checkin/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"applications",
+										"checkin",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "accept job checkin request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"date\": \"2025-04-10\",\n  \"time\": \"10:00:00\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/job/applications/checkin/18/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"applications",
+										"checkin",
+										"18",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "job checkout request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/company/job/applications/checkout/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"applications",
+										"checkout",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "accept job checkout request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"date\": \"2025-04-14\",\n  \"time\": \"18:00:00\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/job/applications/checkout/21/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"job",
+										"applications",
+										"checkout",
+										"21",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "My Staff",
+					"item": [
+						{
+							"name": "add my staff",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"staff\": [\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv22@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    },\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv23@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    },\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv24@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    },\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv25@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    },\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv26@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    },\n    {\n      \"staff_name\": \"Badsha\",\n      \"staff_email\": \"badsha.ugv27@gmail.com\",\n      \"phone\": \"+1 (815) 429-1922\",\n      \"job_role\": \"Chef\",\n      \"employee_type\": \"Full-Time\"\n    }\n  ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}v1/app/company/staff/invited/2/",
+									"host": [
+										"{{local}}v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"staff",
+										"invited",
+										"2",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "My staff list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/company/staff/own/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"staff",
+										"own",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Invited Staff",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<matteo>>v1/app/company/staff/invited/",
+									"host": [
+										"<<matteo>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"staff",
+										"invited",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<live>>v1/app/company/profile/",
+							"host": [
+								"<<live>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_data\":{ \n        \"first_name\": \"Ghorar\",\n        \"last_name\": \"Dim\"\n    },\n    \"company_name\": \"Wix Buddy Co. Ltd.\",\n    \"contact_number\": \"01610028054\",\n    \"company_email\": \"wix@gmail.com\",\n    \"billing_email\": \"wix@gmail.com\",\n    \"company_address\": \"South Banasree\",\n  \t\"tax_number\": 12345,\n    \"company_details\": \"Example\",\n    \"company_logo\": null\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/company/profile/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "favourite staff",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/company/staff/favourites/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"staff",
+								"favourites",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "favourite staff add/remove",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/company/staff/favourites/2/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"staff",
+								"favourites",
+								"2",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "staff review ",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\":\"good guy 5\",\n    \"rating\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/vacancy/39/review/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"vacancy",
+								"39",
+								"review",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "tips",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tips\":20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>vacancy/39/tips/",
+							"host": [
+								"<<local>>vacancy"
+							],
+							"path": [
+								"39",
+								"tips",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "review list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/company/review/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"review",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update profile image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "<<local>>v1/app/company/profile/image/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"company",
+								"profile",
+								"image",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Staff ",
+			"item": [
+				{
+					"name": "Jobs",
+					"item": [
+						{
+							"name": "upcomming jobs",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/staff/jobs/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"staff",
+										"jobs",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "apply to job",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/staff/job/apply/795/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"staff",
+										"job",
+										"apply",
+										"795",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "checkin request for job",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"checkin\",\n    \"location\": \"xyz position\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<matteo>>staff/jobs/4/checkin/",
+									"host": [
+										"<<matteo>>staff"
+									],
+									"path": [
+										"jobs",
+										"4",
+										"checkin",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "checkout request for job",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"type\": \"checkout\",\n    \"location\": \"softvence, mohakhali\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/staff/jobs/9/checkout/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"staff",
+										"jobs",
+										"9",
+										"checkout",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "company profile review",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"rating\": 3,\n    \"content\": \"great working experience.\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "<<local>>v1/app/company/2/review/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"company",
+										"2",
+										"review",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "job_report",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "<<token>>",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "<<local>>v1/app/staff/workinghours/9/",
+									"host": [
+										"<<local>>v1"
+									],
+									"path": [
+										"app",
+										"staff",
+										"workinghours",
+										"9",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<live>>v1/app/staff/profile/",
+							"host": [
+								"<<live>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile ",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ4NDA0NDA0LCJpYXQiOjE3NDgzMTgwMDQsImp0aSI6ImRmNWRlZWYxOTM0NTQ4ZDJiZjZhNGVkNWI5MzFkNmFjIiwidXNlcl9pZCI6MTEyfQ.3dcrcm8zOTD4C5wrham1PRGfXBWx0c_R80PARopRYCs",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_data\": {\n        \"first_name\": \"Azizul\",\n        \"last_name\": \"Hakim\"\n    },\n    \"bank_details\": {\n        \"card_holder_name\": \"abcd\",\n        \"account_number\": 123698,\n      \t\"swift_code\": \"89479\",\n      \t\"country\": \"Bangladesh\",\n      \t\"post_code\": \"3432\"\n    },\n    \"experience\":[],\n    \"dob\": \"2001-01-11\",\n    \"address\": \"Bashundhara\",\n    \"phone\": \"56156151\",\n    \"role\": 1,\n    \"nid_number\": 12345,\n    \"avatar\": null,\n  \t\"gender\": \"male\",\n    \"about\": \"hello i an example user bio\",\n  \t\"country\": \"Ireland\",\n  \t\"post_code\":\"90834732\",\n    \"cv\": null,\n    \"video_cv\": null,\n    \"skills\": [\n        2\n    ]\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{local}}v1/app/staff/profile/",
+							"host": [
+								"{{local}}v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"profile",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile update",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_data\": {\n        \"first_name\": \"Ghorar\",\n        \"last_name\": \"Dim\"\n    },\n    \"bank_details\": {\n        \"card_holder_name\": \"abcd\",\n        \"account_number\": 123698\n    },\n    \"experience\":[4],\n    \"dob\": \"2001-01-11\",\n    \"address\": \"Bashundhara\",\n    \"phone\": \"56156151\",\n    \"role\": 1,\n    \"nid_number\": 12345,\n    \"avatar\": null,\n    \"about\": \"hello i an example user bio\",\n    \"cv\": null,\n    \"video_cv\": null,\n    \"skills\": [\n        2,\n        3\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<matteo>>staff/profile/10/",
+							"host": [
+								"<<matteo>>staff"
+							],
+							"path": [
+								"profile",
+								"10",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/staff/profile/8/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"profile",
+								"8",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "experiences",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"job_role\": 1,\n    \"description\": \"Example experience\",\n    \"start_date\": \"2024-02-09\",\n    // \"end_date\": \"2025-02-09T08:27:07.593378Z\",\n    \"present\": true\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<matteo>>staff/experiences/",
+							"host": [
+								"<<matteo>>staff"
+							],
+							"path": [
+								"experiences",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "review list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/staff/reviews/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"reviews",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "company review",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQwNDgyMzc1LCJpYXQiOjE3NDAzOTU5NzUsImp0aSI6IjM4ZDAwNjZiM2IyYzQ5NTg4ZDMwMTcwZDBhZjcxMzczIiwidXNlcl9pZCI6OTR9.Xd0OTCLaoc9v1p0wjNekFzbbuPNYAgh9qHsgoaZjfoc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 3,\n    \"content\": \"great working experience.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<matteo>>company/3/review/",
+							"host": [
+								"<<matteo>>company"
+							],
+							"path": [
+								"3",
+								"review",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "skills list",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<matteo>>api/skills/",
+							"host": [
+								"<<matteo>>api"
+							],
+							"path": [
+								"skills",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job role list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<Url>>v1/app/api/jobroles/",
+							"host": [
+								"<<Url>>v1"
+							],
+							"path": [
+								"app",
+								"api",
+								"jobroles",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "uniforms list",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<matteo>>api/uniforms/",
+							"host": [
+								"<<matteo>>api"
+							],
+							"path": [
+								"uniforms",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job template",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/job/templates/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"job",
+								"templates",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<Url>>v1/app/dashboard/jobs/758/",
+							"host": [
+								"<<Url>>v1"
+							],
+							"path": [
+								"app",
+								"dashboard",
+								"jobs",
+								"758",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete template",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "<<local>>v1/app/job/templates/73/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"job",
+								"templates",
+								"73",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job status count",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/dashboard/jobs/status-count/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"dashboard",
+								"jobs",
+								"status-count",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "faq",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/faq/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"faq",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "terms and conditions",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/terms/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"terms",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "report issue",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/report/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"report",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job template update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"new job template\",\n  \"title\": \"new template updated\",\n  \"description\": \"updated description\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/job/templates/74/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"job",
+								"templates",
+								"74",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "staff_working_hour",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/staff/workinghours/9/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"workinghours",
+								"9",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "staff-review-upcomming-job",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/staff/review/upcomming-job/9/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"review",
+								"upcomming-job",
+								"9",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "job-history-preview",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/staff/review/job-history/9/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"review",
+								"job-history",
+								"9",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "review-list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/staff/review/review-list/9/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"staff",
+								"review",
+								"review-list",
+								"9",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notification",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/dashboard/notification/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"dashboard",
+								"notification",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notification - read",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"all\": true\n}\n\n// add id in url for mark as read a single notifications",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "<<local>>v1/app/dashboard/notification/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"dashboard",
+								"notification",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "letme review",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/letme-review/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"letme-review",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "letme company list",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/letme-company/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"letme-company",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stripe",
+			"item": [
+				{
+					"name": "package list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "<<token>>",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "<<local>>v1/app/packages/",
+							"host": [
+								"<<local>>v1"
+							],
+							"path": [
+								"app",
+								"packages",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
